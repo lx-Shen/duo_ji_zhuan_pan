@@ -1,0 +1,6 @@
+D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/CMakeFiles/duo_ji_zhuan_pan.dir
+D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/CMakeFiles/edit_cache.dir
+D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/CMakeFiles/rebuild_cache.dir
+D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
+D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
+D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir

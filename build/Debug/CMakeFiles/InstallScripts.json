@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/cmake_install.cmake",
+		"D:/code/stm32hal/duo_ji_zhuan_pan/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
