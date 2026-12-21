@@ -24,7 +24,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "servo.h"
+#include "uart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,10 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-#define POS_MIN   500u      /* 0° 位置 (0.5ms) */
-#define POS_MAX   2500u     /* 180° 位置 (2.5ms) */
-#define POS_STEP  1000u     /* 每按一次复位前进 90°(1ms)；要 180° 就改成 2000u */
-#define POS_MAGIC 0xA55Au   /* 标记：后备寄存器里已有有效数据 */
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,25 +92,8 @@ int main(void)
   MX_TIM2_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  __HAL_RCC_PWR_CLK_ENABLE();      /* 开 PWR 时钟，才能写备份域 */
-  __HAL_RCC_BKP_CLK_ENABLE();      /* 开 BKP 时钟 */
-  HAL_PWR_EnableBkUpAccess();      /* 置 PWR_CR.DBP 允许写后备寄存器 */
-
-  uint32_t pos;
-  if (BKP->DR2 == POS_MAGIC && BKP->DR1 >= POS_MIN && BKP->DR1 <= POS_MAX)
-  {
-    pos = BKP->DR1 + POS_STEP;          /* 复位过一次：上次位置 + 一个步长 */
-    if (pos > POS_MAX) pos = POS_MIN;   /* 到头回到起点；想停在端点就改成 pos = POS_MAX */
-  }
-  else
-  {
-    BKP->DR2 = POS_MAGIC;               /* 首次上电：写标记 */
-    pos = POS_MIN;                      /* 从 0° 开始 */
-  }
-  BKP->DR1 = pos;                       /* 存下这次的位置 */
-
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
-  __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, pos);
+  servo_Init();        /* 启动 TIM2 CH1 PWM，先停在 0° */
+  UartCmd_Init();      /* 启动 USART1 单字节中断接收 */
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -122,6 +103,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    UartCmd_Poll();    /* 有完整命令就解析 -> 转角度 -> 回显 */
   }
   /* USER CODE END 3 */
 }

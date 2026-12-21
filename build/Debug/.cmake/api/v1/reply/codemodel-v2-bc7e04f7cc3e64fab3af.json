@@ -7,7 +7,7 @@
 				{
 					"directoryIndex" : 1,
 					"id" : "stm32cubemx::@768a070a0fe75716b479",
-					"jsonFile" : "target-stm32cubemx-Debug-2013b1406376e2668ef4.json",
+					"jsonFile" : "target-stm32cubemx-Debug-17e228acedb2c06e7800.json",
 					"name" : "stm32cubemx",
 					"projectIndex" : 0
 				}
@@ -78,14 +78,14 @@
 				{
 					"directoryIndex" : 1,
 					"id" : "STM32_Drivers::@768a070a0fe75716b479",
-					"jsonFile" : "target-STM32_Drivers-Debug-7735a94159615ffaf10b.json",
+					"jsonFile" : "target-STM32_Drivers-Debug-30820fd81a56b34d6ac8.json",
 					"name" : "STM32_Drivers",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "duo_ji_zhuan_pan::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-duo_ji_zhuan_pan-Debug-da00e34dba3d93653cbd.json",
+					"jsonFile" : "target-duo_ji_zhuan_pan-Debug-00c814488d52453aedb1.json",
 					"name" : "duo_ji_zhuan_pan",
 					"projectIndex" : 0
 				}
